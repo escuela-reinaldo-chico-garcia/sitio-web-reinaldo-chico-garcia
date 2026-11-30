@@ -1152,6 +1152,148 @@ main .hero .container {
     margin-top: 0.2rem;
 }
 
+/* PÁGINA GALERÍA */
+/* PÁGINA GALERÍA */
+
+.gallery-section {
+    margin: 2rem 0;
+}
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-filter {
+    padding: 0.45rem 1.1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-text-light);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.gallery-filter:hover {
+    background: var(--color-secondary);
+    color: var(--color-text-primary);
+}
+
+.gallery-filter.active {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    border: 2px solid var(--color-background-secondary);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-secondary);
+    box-shadow: var(--shadow-default);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.5rem 0.75rem 0.6rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.gallery-item:hover .gallery-caption,
+.gallery-item:focus-visible .gallery-caption {
+    opacity: 1;
+}
+
+.gallery-item:focus-visible,
+.gallery-filter:focus-visible,
+.gallery-nav:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Vista ampliada */
+.gallery-modal {
+    background: #111;
+    color: var(--color-text-light);
+}
+
+.gallery-modal .modal-header,
+.gallery-modal .modal-footer {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.gallery-modal .modal-footer {
+    justify-content: space-between;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.gallery-modal .modal-body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh;
+}
+
+#modal-foto-img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.gallery-prev { left: 0.5rem; }
+.gallery-next { right: 0.5rem; }
+
+#paginacion,
+#paginacion-galeria {
+    margin-top: 2rem;
+}
+
 /* ------------- PÁGINA NOTICIAS Y NOVEDADES ------------- */
 .news-section {
     margin: 2rem 0;
@@ -1567,6 +1709,11 @@ main .hero .container {
         grid-template-columns: 1fr;
     }
 
+    /* Página galería */
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     /* Página noticias y novedades */
     .news-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1614,6 +1761,19 @@ main .hero .container {
     /* Página uniformes  */
     .details-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Página galería */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .gallery-filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
     }
 
     /* Página noticias y novedades */

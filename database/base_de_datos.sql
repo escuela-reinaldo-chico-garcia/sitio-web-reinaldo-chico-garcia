@@ -163,9 +163,11 @@ create table if not exists public.galeria (
   titulo text,
   categoria text default 'Nuestra escuela',
   foto_url text not null,
+  miniatura_url text,
   fecha date default current_date
 );
 
+alter table public.galeria add column if not exists miniatura_url text;
 alter table public.galeria enable row level security;
 
 drop policy if exists "Lectura publica galeria" on public.galeria;
