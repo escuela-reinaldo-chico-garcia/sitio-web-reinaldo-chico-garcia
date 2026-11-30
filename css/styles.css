@@ -961,6 +961,13 @@ main .hero .container {
     margin-right: 0.5rem;
 }
 
+.accordion {
+    --bs-accordion-active-bg: var(--color-accent);
+    --bs-accordion-active-color: var(--color-text-light);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(32, 50, 124, 0.25);
+    margin-bottom: 1rem;
+}
+
 /* ------------- PÁGINA UNIFORMES ------------- */
 .uniform-intro {
     margin-top: 1rem;
@@ -1477,8 +1484,7 @@ main .hero .container {
         gap: 0.75rem;
         width: 100%;
         padding: 0.65rem 1rem;
-        background-color: #D8ECFF;
-        color: var(--color-background-secondary);
+        color: var(--color-text-light);
         border-radius: 30px;
         text-decoration: none;
         

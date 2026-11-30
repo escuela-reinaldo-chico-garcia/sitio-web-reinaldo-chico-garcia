@@ -20,3 +20,13 @@ async function obtenerConfig() {
 function lineas(texto) {
     return (texto || "").split("\n").map(l => l.trim()).filter(Boolean);
 }
+
+async function obtenerRequisitos() {
+    const { data, error } = await db
+        .from("requisitos_matricula")
+        .select("*")
+        .order("orden", { ascending: true })
+        .order("id", { ascending: true });
+    if (error) throw error;
+    return data;
+}
