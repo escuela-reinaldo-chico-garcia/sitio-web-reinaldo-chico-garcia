@@ -152,21 +152,50 @@
             <!-- MATRÍCULAS -->
             <div id="tab-matriculas" class="admin-tabpanel" role="tabpanel" hidden>
                 <section class="admin-card">
-                    <h2>Proceso de matrícula</h2>
+                    <h2>Proceso y fechas de matrícula</h2>
                     <form id="form-matricula">
                         <label for="m-pasos">Pasos (uno por línea)</label>
                         <textarea id="m-pasos" class="form-control" rows="5" maxlength="1000"></textarea>
 
-                        <label for="m-requisitos">Requisitos (uno por línea)</label>
-                        <textarea id="m-requisitos" class="form-control" rows="6" maxlength="1500"></textarea>
-
                         <label for="m-fechas">Fechas de matrícula</label>
-                        <textarea id="m-fechas" class="form-control" rows="3" maxlength="500"></textarea>
+                        <textarea id="m-fechas" class="form-control" rows="4" maxlength="800"></textarea>
+
+                        <label for="m-nota">Nota para los padres de familia</label>
+                        <textarea id="m-nota" class="form-control" rows="4" maxlength="800"></textarea>
 
                         <div class="admin-actions">
                             <button type="submit" id="btn-guardar-matricula" class="admin-btn">Guardar</button>
                         </div>
                     </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2 id="titulo-requisito">Nuevos requisitos de un nivel</h2>
+                    <form id="form-requisito" novalidate>
+                        <div class="admin-two">
+                            <div>
+                                <label for="r-nivel">Nivel</label>
+                                <input id="r-nivel" type="text" class="form-control" maxlength="120" placeholder="Ej.: Preparatoria (1.er grado)" required>
+                            </div>
+                            <div>
+                                <label for="r-orden">Orden</label>
+                                <input id="r-orden" type="number" class="form-control" min="0" max="999" value="1">
+                            </div>
+                        </div>
+
+                        <label for="r-texto">Requisitos (uno por línea)</label>
+                        <textarea id="r-texto" class="form-control" rows="10" maxlength="3000"></textarea>
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-requisito" class="admin-btn">Guardar</button>
+                            <button type="button" id="btn-cancelar-requisito" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Requisitos publicados</h2>
+                    <div id="lista-requisitos">Cargando...</div>
                 </section>
             </div>
         </div>
