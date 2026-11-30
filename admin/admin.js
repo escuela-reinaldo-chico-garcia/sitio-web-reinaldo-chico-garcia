@@ -60,7 +60,10 @@ async function actualizarVista() {
     $("vista-login").hidden = !!session;
     $("vista-panel").hidden = !session;
     $("btn-salir").hidden = !session;
-    if (session) cargarLista();
+    if (session) { 
+        cargarLista();
+        document.dispatchEvent(new Event("sesion-iniciada"));
+    }
 }
 
 $("form-login").addEventListener("submit", async (e) => {
@@ -249,6 +252,20 @@ async function borrar(n) {
 }
 
 /* ---------- INICIO ---------- */
+
+document.querySelectorAll(".admin-tab").forEach(boton => {
+    boton.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach(t => {
+            const activa = t === boton;
+            t.classList.toggle("active", activa);
+            t.setAttribute("aria-selected", String(activa));
+        });
+        document.querySelectorAll(".admin-tabpanel").forEach(p => {
+            p.hidden = p.id !== boton.dataset.tab;
+        });
+        mensaje("");
+    });
+});
 
 $("fecha").value = hoy();
 actualizarVista();

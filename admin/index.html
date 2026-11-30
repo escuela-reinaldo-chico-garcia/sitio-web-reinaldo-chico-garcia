@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel de administración | Escuela de Educación Básica Reinaldo Chico García</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="../assets/images/logo-escuela.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,51 +40,135 @@
         <div id="vista-panel" hidden>
             <p id="mensaje" class="admin-msg" role="status" aria-live="polite" hidden></p>
 
-            <section class="admin-card">
-                <h2 id="titulo-form">Nueva noticia</h2>
-                <form id="form-noticia" novalidate>
-                    <label for="titulo">Título</label>
-                    <input id="titulo" type="text" class="form-control" maxlength="120" required>
+            <div class="admin-tabs" role="tablist" aria-label="Secciones del panel">
+                <button type="button" class="admin-tab active" role="tab" aria-selected="true" data-tab="tab-noticias">Noticias</button>
+                <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-horarios">Horarios</button>
+                <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-matriculas">Matrículas</button>
+            </div>
 
-                    <div class="admin-two">
-                        <div>
-                            <label for="tipo">Tipo</label>
-                            <select id="tipo" class="form-select">
-                                <option>Noticia</option>
-                                <option>Evento</option>
-                                <option>Aviso</option>
-                            </select>
+            <!-- NOTICIAS -->
+            <div id="tab-noticias" class="admin-tabpanel" role="tabpanel">
+                <section class="admin-card">
+                    <h2 id="titulo-form">Nueva noticia</h2>
+                    <form id="form-noticia" novalidate>
+                        <label for="titulo">Título</label>
+                        <input id="titulo" type="text" class="form-control" maxlength="120" required>
+
+                        <div class="admin-two">
+                            <div>
+                                <label for="tipo">Tipo</label>
+                                <select id="tipo" class="form-select">
+                                    <option>Noticia</option>
+                                    <option>Evento</option>
+                                    <option>Aviso</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fecha">Fecha</label>
+                                <input id="fecha" type="date" class="form-control" required>
+                            </div>
                         </div>
-                        <div>
-                            <label for="fecha">Fecha</label>
-                            <input id="fecha" type="date" class="form-control" required>
+
+                        <label for="texto">Texto</label>
+                        <textarea id="texto" class="form-control" rows="6" maxlength="3000" required></textarea>
+
+                        <label for="foto">Foto (opcional)</label>
+                        <input id="foto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+
+                        <div id="foto-actual" class="admin-foto-actual" hidden>
+                            <img id="foto-actual-img" src="" alt="Foto actual de la noticia">
+                            <label class="admin-check">
+                                <input type="checkbox" id="quitar-foto"> Quitar la foto actual
+                            </label>
                         </div>
-                    </div>
 
-                    <label for="texto">Texto</label>
-                    <textarea id="texto" class="form-control" rows="6" maxlength="3000" required></textarea>
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar" class="admin-btn">Guardar</button>
+                            <button type="button" id="btn-cancelar" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
 
-                    <label for="foto">Foto (opcional)</label>
-                    <input id="foto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                <section class="admin-card">
+                    <h2>Noticias publicadas</h2>
+                    <div id="lista-admin">Cargando...</div>
+                </section>
+            </div>
 
-                    <div id="foto-actual" class="admin-foto-actual" hidden>
-                        <img id="foto-actual-img" src="" alt="Foto actual de la noticia">
-                        <label class="admin-check">
-                            <input type="checkbox" id="quitar-foto"> Quitar la foto actual
-                        </label>
-                    </div>
+            <!-- HORARIOS -->
+            <div id="tab-horarios" class="admin-tabpanel" role="tabpanel" hidden>
+                <section class="admin-card">
+                    <h2 id="titulo-horario">Nuevo horario</h2>
+                    <form id="form-horario" novalidate>
+                        <label for="h-nivel">Nivel o grado</label>
+                        <input id="h-nivel" type="text" class="form-control" maxlength="120" placeholder="Ej.: Educación General Básica (1.º a 7.º)" required>
 
-                    <div class="admin-actions">
-                        <button type="submit" id="btn-guardar" class="admin-btn">Guardar</button>
-                        <button type="button" id="btn-cancelar" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
-                    </div>
-                </form>
-            </section>
+                        <div class="admin-two">
+                            <div>
+                                <label for="h-jornada">Jornada</label>
+                                <input id="h-jornada" type="text" class="form-control" maxlength="60" placeholder="Ej.: Matutina">
+                            </div>
+                            <div>
+                                <label for="h-orden">Orden en la tabla</label>
+                                <input id="h-orden" type="number" class="form-control" min="0" max="999" value="1">
+                            </div>
+                        </div>
 
-            <section class="admin-card">
-                <h2>Noticias publicadas</h2>
-                <div id="lista-admin">Cargando...</div>
-            </section>
+                        <div class="admin-two">
+                            <div>
+                                <label for="h-ingreso">Hora de ingreso</label>
+                                <input id="h-ingreso" type="text" class="form-control" maxlength="40" placeholder="Ej.: 07:30">
+                            </div>
+                            <div>
+                                <label for="h-salida">Hora de salida</label>
+                                <input id="h-salida" type="text" class="form-control" maxlength="40" placeholder="Ej.: 12:30">
+                            </div>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-horario" class="admin-btn">Guardar</button>
+                            <button type="button" id="btn-cancelar-horario" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Horarios publicados</h2>
+                    <div id="lista-horarios">Cargando...</div>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Nota debajo de la tabla</h2>
+                    <form id="form-nota">
+                        <label for="h-nota">Texto de la nota</label>
+                        <textarea id="h-nota" class="form-control" rows="2" maxlength="300"></textarea>
+                        <div class="admin-actions">
+                            <button type="submit" class="admin-btn">Guardar nota</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- MATRÍCULAS -->
+            <div id="tab-matriculas" class="admin-tabpanel" role="tabpanel" hidden>
+                <section class="admin-card">
+                    <h2>Proceso de matrícula</h2>
+                    <form id="form-matricula">
+                        <label for="m-pasos">Pasos (uno por línea)</label>
+                        <textarea id="m-pasos" class="form-control" rows="5" maxlength="1000"></textarea>
+
+                        <label for="m-requisitos">Requisitos (uno por línea)</label>
+                        <textarea id="m-requisitos" class="form-control" rows="6" maxlength="1500"></textarea>
+
+                        <label for="m-fechas">Fechas de matrícula</label>
+                        <textarea id="m-fechas" class="form-control" rows="3" maxlength="500"></textarea>
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-matricula" class="admin-btn">Guardar</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
         </div>
 
     </main>
@@ -92,6 +176,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/noticias-datos.js"></script>
+    <script src="../js/oferta-datos.js"></script>
     <script src="admin.js"></script>
+    <script src="oferta-admin.js"></script>
 </body>
 </html>

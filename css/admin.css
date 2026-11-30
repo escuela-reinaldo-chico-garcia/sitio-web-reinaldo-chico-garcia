@@ -155,6 +155,29 @@
     gap: 0.5rem;
 }
 
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+}
+
+.admin-tab {
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 999px;
+    background: var(--color-background-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.admin-tab.active {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+}
+
 @media (max-width: 575.98px) {
     .admin-two { grid-template-columns: 1fr; }
     .admin-row { flex-wrap: wrap; }

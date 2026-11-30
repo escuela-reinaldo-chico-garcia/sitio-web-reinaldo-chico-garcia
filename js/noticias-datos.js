@@ -1,11 +1,12 @@
 // Trae una página de noticias, de la más nueva a la más vieja
-async function obtenerNoticias(pagina = 1, porPagina = 6) {
+async function obtenerNoticias(pagina = 1, porPagina = 6, tipo = null) {
     const desde = (pagina - 1) * porPagina;
     const hasta = desde + porPagina - 1;
 
-    const { data, error, count } = await db
-        .from("noticias")
-        .select("*", { count: "exact" })
+    let consulta = db.from("noticias").select("*", { count: "exact" });
+    if (tipo) consulta = consulta.eq("tipo", tipo);
+
+    const { data, error, count } = await consulta
         .order("fecha", { ascending: false })
         .order("created_at", { ascending: false })
         .range(desde, hasta);

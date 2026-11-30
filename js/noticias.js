@@ -6,6 +6,10 @@ const lista = document.getElementById("lista-noticias");
 const estado = document.getElementById("estado-noticias");
 const nav = document.getElementById("paginacion");
 
+const TIPOS_VALIDOS = ["Noticia", "Evento", "Aviso"];
+const parametroTipo = new URLSearchParams(location.search).get("tipo");
+const tipoFiltro = TIPOS_VALIDOS.includes(parametroTipo) ? parametroTipo : null;
+
 function crearTarjeta(n) {
     const tarjeta = document.createElement("article");
     tarjeta.className = "news-card";
@@ -103,10 +107,12 @@ async function cargarPagina(pagina) {
     nav.textContent = "";
 
     try {
-        const { noticias, paginas } = await obtenerNoticias(pagina, POR_PAGINA);
+        const { noticias, paginas } = await obtenerNoticias(pagina, POR_PAGINA, tipoFiltro);
 
         if (noticias.length === 0) {
-            estado.textContent = "Por el momento no hay noticias.";
+            estado.textContent = tipoFiltro 
+            ? "Por el momento no hay avisos."
+            : "Por el momento no hay noticias.";
             return;
         }
 
@@ -122,6 +128,18 @@ async function cargarPagina(pagina) {
 function irAPagina(pagina) {
     cargarPagina(pagina);
     document.getElementById("noticias-inicio").scrollIntoView({ behavior: "smooth" });
+}
+
+if (tipoFiltro) {
+    const aviso = document.createElement("p");
+    aviso.className = "news-filter";
+    aviso.append("Mostrando únicamente: " + tipoFiltro + "s. ");
+    const enlace = document.createElement("a");
+    enlace.className = "news-filter-btn";
+    enlace.href = "noticias.html";
+    enlace.textContent = "Ver todas las noticias";
+    aviso.append(enlace);
+    estado.before(aviso);
 }
 
 cargarPagina(1);
