@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel de administración | Escuela de Educación Básica Reinaldo Chico García</title>
+    <link rel="icon" href="data:,">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <header class="admin-bar">
+        <h1>Panel de administración</h1>
+        <button type="button" id="btn-salir" class="admin-btn admin-btn-light" hidden>Cerrar sesión</button>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- INICIO DE SESIÓN -->
+        <section id="vista-login" class="admin-card admin-login" hidden>
+            <h2>Iniciar sesión</h2>
+            <form id="form-login">
+                <label for="email">Correo</label>
+                <input id="email" type="email" class="form-control" autocomplete="username" required>
+                <label for="clave">Contraseña</label>
+                <input id="clave" type="password" class="form-control" autocomplete="current-password" required>
+                <button type="submit" class="admin-btn">Entrar</button>
+                <p id="msg-login" class="admin-msg admin-msg-error" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- PANEL -->
+        <div id="vista-panel" hidden>
+            <p id="mensaje" class="admin-msg" role="status" aria-live="polite" hidden></p>
+
+            <section class="admin-card">
+                <h2 id="titulo-form">Nueva noticia</h2>
+                <form id="form-noticia" novalidate>
+                    <label for="titulo">Título</label>
+                    <input id="titulo" type="text" class="form-control" maxlength="120" required>
+
+                    <div class="admin-two">
+                        <div>
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" class="form-select">
+                                <option>Noticia</option>
+                                <option>Evento</option>
+                                <option>Aviso</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="fecha">Fecha</label>
+                            <input id="fecha" type="date" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <label for="texto">Texto</label>
+                    <textarea id="texto" class="form-control" rows="6" maxlength="3000" required></textarea>
+
+                    <label for="foto">Foto (opcional)</label>
+                    <input id="foto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+
+                    <div id="foto-actual" class="admin-foto-actual" hidden>
+                        <img id="foto-actual-img" src="" alt="Foto actual de la noticia">
+                        <label class="admin-check">
+                            <input type="checkbox" id="quitar-foto"> Quitar la foto actual
+                        </label>
+                    </div>
+
+                    <div class="admin-actions">
+                        <button type="submit" id="btn-guardar" class="admin-btn">Guardar</button>
+                        <button type="button" id="btn-cancelar" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-card">
+                <h2>Noticias publicadas</h2>
+                <div id="lista-admin">Cargando...</div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/noticias-datos.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
