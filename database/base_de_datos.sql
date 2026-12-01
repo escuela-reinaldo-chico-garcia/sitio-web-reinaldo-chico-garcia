@@ -215,3 +215,78 @@ create policy "Lectura publica asignaciones" on public.personal_asignaciones
 drop policy if exists "Escritura admin asignaciones" on public.personal_asignaciones;
 create policy "Escritura admin asignaciones" on public.personal_asignaciones
   for all to authenticated using (true) with check (true);
+
+  -- 8. DATOS INICIALES DEL PERSONAL (año lectivo 2026-2027)
+insert into public.personal (nombre)
+select n from (values
+  ('Mgs. Carmita Rodríguez'), ('Mgs. Verónica Toledo'), ('Mgs. Jessica Segarra'),
+  ('Mgs. Nelly Bueno'), ('Lic. Carmita Chicaiza'), ('Mgs. Anita Villa'),
+  ('Lic. Jessica Coronel'), ('Mgs. Cecilia Illescas'), ('Lic. Cristina Amaya'),
+  ('Mgs. Fernando Vásquez'), ('Mgs. Hilda Pineda'), ('Lic. Maritza Solís'),
+  ('Mgs. María José Chica'), ('Lic. Henri Solís'), ('Lic. Cristian Bueno'),
+  ('Mgs. Margot Criollo'), ('Mgs. Julio Pacheco'),
+  ('Mgs. Fanny Medina'), ('Mgs. Silvana Montero'), ('Mgs. Carlos Rodríguez'),
+  ('Mgs. Patricia Minga'), ('Lic. Patricio Alvarracín'), ('C.P.A. Pablo Vintimilla'),
+  ('Lic. Simón Toledo'), ('Lic. Paola Robles Montero'), ('Mgs. Janeth Cabrera'),
+  ('Lic. Fredy Vele'), ('Mgs. Magaly Gutama'), ('Mgs. Cinthia Bonete')
+) as v(n)
+where not exists (select 1 from public.personal);
+
+insert into public.personal_asignaciones (persona_id, grupo, cargo, area, detalle, orden)
+select p.id, v.grupo, v.cargo, v.area, v.detalle, v.orden
+from (values
+  -- Docentes de aula
+  ('Mgs. Carmita Rodríguez', 'aula', 'Inicial 1', null::text, null::text, 1),
+  ('Mgs. Verónica Toledo', 'aula', 'Inicial 2 A', null, null, 2),
+  ('Mgs. Jessica Segarra', 'aula', 'Inicial 2 B', null, null, 3),
+  ('Mgs. Nelly Bueno', 'aula', 'Primero A', null, null, 4),
+  ('Lic. Carmita Chicaiza', 'aula', 'Primero B', null, null, 5),
+  ('Mgs. Anita Villa', 'aula', 'Segundo A', null, null, 6),
+  ('Lic. Jessica Coronel', 'aula', 'Segundo B', null, null, 7),
+  ('Mgs. Cecilia Illescas', 'aula', 'Tercero A', null, null, 8),
+  ('Lic. Cristina Amaya', 'aula', 'Tercero B', null, null, 9),
+  ('Mgs. Fernando Vásquez', 'aula', 'Cuarto A', null, null, 10),
+  ('Mgs. Hilda Pineda', 'aula', 'Cuarto B', null, null, 11),
+  ('Lic. Maritza Solís', 'aula', 'Quinto A', null, null, 12),
+  ('Mgs. María José Chica', 'aula', 'Quinto B', null, null, 13),
+  ('Lic. Henri Solís', 'aula', 'Sexto A', null, null, 14),
+  ('Lic. Cristian Bueno', 'aula', 'Sexto B', null, null, 15),
+  ('Mgs. Margot Criollo', 'aula', 'Séptimo A', null, null, 16),
+  ('Mgs. Julio Pacheco', 'aula', 'Séptimo B', null, null, 17),
+  -- Tutores de grado
+  ('Mgs. Fanny Medina', 'tutores', 'Octavo A', null, null, 1),
+  ('Mgs. Silvana Montero', 'tutores', 'Octavo B', null, null, 2),
+  ('Mgs. Carlos Rodríguez', 'tutores', 'Noveno A', null, null, 3),
+  ('Mgs. Patricia Minga', 'tutores', 'Noveno B', null, null, 4),
+  ('Lic. Patricio Alvarracín', 'tutores', 'Décimo A', null, null, 5),
+  ('C.P.A. Pablo Vintimilla', 'tutores', 'Décimo B', null, null, 6),
+  -- Docentes de área
+  ('Mgs. Fanny Medina', 'areas', null, 'Lengua y Literatura', '8vos y 10mos', 11),
+  ('Mgs. Patricia Minga', 'areas', null, 'Lengua y Literatura', '9nos', 12),
+  ('Mgs. Patricia Minga', 'areas', null, 'Estudios Sociales', '8vos y 9no B', 21),
+  ('C.P.A. Pablo Vintimilla', 'areas', null, 'Estudios Sociales', '9no A y 10mos', 22),
+  ('C.P.A. Pablo Vintimilla', 'areas', null, 'Matemáticas', '9nos', 31),
+  ('Mgs. Silvana Montero', 'areas', null, 'Matemáticas', '8vos y 10mos', 32),
+  ('Lic. Simón Toledo', 'areas', null, 'Ciencias Naturales', '8vos y 9nos', 41),
+  ('Lic. Paola Robles Montero', 'areas', null, 'Ciencias Naturales', '10mos', 42),
+  ('Mgs. Janeth Cabrera', 'areas', null, 'Inglés', '2dos, 3ros, 4tos, 5tos y 8vos', 51),
+  ('Mgs. Carlos Rodríguez', 'areas', null, 'Inglés', '6tos, 7mos, 9nos y 10mos', 52),
+  ('Lic. Fredy Vele', 'areas', null, 'Educación Física', '1ros a 7mos', 61),
+  ('Lic. Patricio Alvarracín', 'areas', null, 'Educación Física', '8vos a 10mos', 62),
+  ('Lic. Patricio Alvarracín', 'areas', null, 'Educación Cultural y Artística (ECA)', '8vos a 10mos', 71),
+  ('Lic. Simón Toledo', 'areas', null, 'Orientación Vocacional y Profesional (OVP)', '8vos', 81),
+  ('Mgs. Magaly Gutama', 'areas', null, 'Orientación Vocacional y Profesional (OVP)', '9nos y 10mos', 82),
+  ('Lic. Simón Toledo', 'areas', null, 'Animación a la Lectura', '8vos', 91),
+  ('Mgs. Cinthia Bonete', 'areas', null, 'Animación a la Lectura', '9nos y 10mos', 92)
+) as v(nombre, grupo, cargo, area, detalle, orden)
+join public.personal p on p.nombre = v.nombre
+where not exists (select 1 from public.personal_asignaciones);
+
+insert into public.personal_asignaciones (persona_id, grupo, cargo, orden)
+select p.id, 'autoridades', 'Directora', 1
+from public.personal p
+where p.nombre = 'Mgs. Magaly Gutama'
+  and not exists (
+    select 1 from public.personal_asignaciones a
+    where a.persona_id = p.id and a.grupo = 'autoridades'
+  );

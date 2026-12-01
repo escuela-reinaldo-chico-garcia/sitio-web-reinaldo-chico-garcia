@@ -45,6 +45,7 @@
                 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-horarios">Horarios</button>
                 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-matriculas">Matrículas</button>
                 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-galeria">Galería</button>
+                <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-personal">Personal</button>
             </div>
 
             <!-- NOTICIAS -->
@@ -241,6 +242,83 @@
                     </div>
                 </section>
             </div>
+
+            <!-- PERSONAL -->
+            <div id="tab-personal" class="admin-tabpanel" role="tabpanel" hidden>
+                <section class="admin-card">
+                    <h2 id="titulo-persona">Nueva persona</h2>
+                    <form id="form-persona" novalidate>
+                        <label for="p-nombre">Nombre, con título</label>
+                        <input id="p-nombre" type="text" class="form-control" maxlength="100" placeholder="Ej.: Mgs. Ana Pérez" required>
+
+                        <label for="p-foto">Foto (opcional, cuadrada o con el rostro centrado)</label>
+                        <input id="p-foto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+
+                        <div id="p-foto-actual" class="admin-foto-actual" hidden>
+                            <img id="p-foto-actual-img" src="" alt="Foto actual">
+                            <label class="admin-check">
+                                <input type="checkbox" id="p-quitar-foto"> Quitar la foto actual
+                            </label>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-persona" class="admin-btn">Guardar</button>
+                            <button type="button" id="btn-cancelar-persona" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Personas</h2>
+                    <input id="p-buscar" type="search" class="form-control admin-search" placeholder="Buscar por nombre" aria-label="Buscar persona">
+                    <div id="lista-personas">Cargando...</div>
+                </section>
+
+                <section class="admin-card">
+                    <h2 id="titulo-asig">Dónde aparece una persona</h2>
+                    <p class="admin-hint">Para cambiar de docente a un grado, edita su asignación y elige a otra persona.</p>
+                    <form id="form-asig" novalidate>
+                        <label for="a-persona">Persona</label>
+                        <select id="a-persona" class="form-select"></select>
+
+                        <label for="a-grupo">Grupo</label>
+                        <select id="a-grupo" class="form-select">
+                            <option value="autoridades">Autoridades</option>
+                            <option value="aula">Docentes de aula</option>
+                            <option value="tutores">Tutores de grado</option>
+                            <option value="areas">Docentes de área</option>
+                        </select>
+
+                        <div id="a-cargo-grupo">
+                            <label for="a-cargo">Cargo o grado</label>
+                            <input id="a-cargo" type="text" class="form-control" maxlength="80" placeholder="Ej.: Directora, Cuarto A">
+                        </div>
+
+                        <div id="a-area-grupo" hidden>
+                            <label for="a-area">Área</label>
+                            <input id="a-area" type="text" class="form-control" maxlength="80" placeholder="Ej.: Matemáticas">
+                        </div>
+
+                        <div id="a-detalle-grupo" hidden>
+                            <label for="a-detalle">Cursos que atiende</label>
+                            <input id="a-detalle" type="text" class="form-control" maxlength="80" placeholder="Ej.: 8vos y 10mos">
+                        </div>
+
+                        <label for="a-orden">Orden (los números menores salen primero)</label>
+                        <input id="a-orden" type="number" class="form-control" min="0" max="999" value="100">
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-asig" class="admin-btn">Guardar</button>
+                            <button type="button" id="btn-cancelar-asig" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Asignaciones publicadas</h2>
+                    <div id="lista-asig">Cargando...</div>
+                </section>
+            </div>
         </div>
     </main>
 
@@ -252,5 +330,6 @@
     <script src="admin.js"></script>
     <script src="oferta-admin.js"></script>
     <script src="galeria-admin.js"></script>
+    <script src="personal-admin.js"></script>
 </body>
 </html>
