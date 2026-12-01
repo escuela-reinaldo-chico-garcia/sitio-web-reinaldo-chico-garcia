@@ -88,7 +88,7 @@ header .topbar {
 /* Logo */
 
 .navbar-logo-img{
-    height: 60px;
+    height: 90px;
     width: auto;
     flex-shrink: 0;
 }
@@ -488,7 +488,7 @@ main .hero .container {
 }
 
 .footer-logo {
-    height: 100px;
+    height: 110px;
     width: auto;
     flex-shrink: 0;
 }
@@ -647,11 +647,6 @@ main .hero .container {
     gap: 0.6rem;
 }
 
-.sidebar-motto {
-    margin: 1rem 0 0;
-    text-align: center;
-    font-style: italic;
-}
 /* información */
 .information {
     margin-left: 30px;
@@ -748,6 +743,11 @@ main .hero .container {
     gap: 0.75rem;
 }
 
+.information-card-short p {
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
 .information-cards-short .information-card-short {
     border: 2px solid var(--color-text-light);
     border-radius: 20px;
@@ -761,6 +761,14 @@ main .hero .container {
 .information-cards-short .information-card-short:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.information-card-short li {
+    color: var(--color-text-secondary);
+}
+
+.information-card-short-elements span{ 
+    color: var(--color-text-secondary);
 }
 
 /* ------------- PÁGINA AUTORIDADES Y DOCENTES ------------- */
@@ -1152,7 +1160,6 @@ main .hero .container {
     margin-top: 0.2rem;
 }
 
-/* PÁGINA GALERÍA */
 /* PÁGINA GALERÍA */
 
 .gallery-section {
