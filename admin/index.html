@@ -44,6 +44,7 @@
                 <button type="button" class="admin-tab active" role="tab" aria-selected="true" data-tab="tab-noticias">Noticias</button>
                 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-horarios">Horarios</button>
                 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-matriculas">Matrículas</button>
+                <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="tab-galeria">Galería</button>
             </div>
 
             <!-- NOTICIAS -->
@@ -198,15 +199,58 @@
                     <div id="lista-requisitos">Cargando...</div>
                 </section>
             </div>
-        </div>
 
+            <!-- GALERÍA -->
+            <div id="tab-galeria" class="admin-tabpanel" role="tabpanel" hidden>
+                <section class="admin-card">
+                    <h2 id="titulo-galeria">Subir fotos</h2>
+                    <p id="g-espacio" class="admin-msg admin-msg-info"></p>
+                
+                    <form id="form-galeria" novalidate>
+                        <div id="g-fotos-grupo">
+                            <label for="g-fotos">Fotos (puedes elegir hasta 10 a la vez)</label>
+                            <input id="g-fotos" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" multiple>
+                        </div>
+
+                        <img id="g-edit-preview" class="admin-edit-preview" src="" alt="Foto que se está editando" hidden>
+
+                        <div class="admin-two">
+                            <div>
+                                <label for="g-titulo">Título (opcional)</label>
+                                <input id="g-titulo" type="text" class="form-control" maxlength="100">
+                            </div>
+                            <div>
+                                <label for="g-categoria">Categoría</label>
+                                <select id="g-categoria" class="form-select"></select>
+                            </div>
+                        </div>
+                        <p class="admin-hint">Si subes varias fotos, el título y la categoría se aplican a todas. Después puedes cambiarlos en cada una.</p>
+
+                        <div class="admin-actions">
+                            <button type="submit" id="btn-guardar-galeria" class="admin-btn">Subir fotos</button>
+                            <button type="button" id="btn-cancelar-galeria" class="admin-btn admin-btn-light" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="admin-card">
+                    <h2>Fotos publicadas</h2>
+                    <div id="lista-galeria" class="admin-gallery"></div>
+                    <div class="admin-actions">
+                        <button type="button" id="g-mas" class="admin-btn admin-btn-light" hidden>Ver más fotos</button>
+                    </div>
+                </section>
+            </div>
+        </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/noticias-datos.js"></script>
     <script src="../js/oferta-datos.js"></script>
+    <script src="../js/galeria-datos.js"></script>
     <script src="admin.js"></script>
     <script src="oferta-admin.js"></script>
+    <script src="galeria-admin.js"></script>
 </body>
 </html>
