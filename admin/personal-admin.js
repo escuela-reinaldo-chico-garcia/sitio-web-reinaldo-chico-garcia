@@ -16,7 +16,7 @@ async function subirFotoPersona(archivo) {
     const blob = await reducirImagen(archivo, 600);
     const ruta = "personal-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
     const { error } = await db.storage.from(BUCKET).upload(ruta, blob, { contentType: "image/jpeg" });
-    if (error) throw error;
+    if (error) throw new Error(textoError(error));
     return db.storage.from(BUCKET).getPublicUrl(ruta).data.publicUrl;
 }
 
@@ -79,8 +79,7 @@ $("form-persona").addEventListener("submit", async (e) => {
         const consulta = personaEditando
             ? db.from("personal").update(datos).eq("id", personaEditando.id)
             : db.from("personal").insert([datos]);
-        const { error } = await consulta;
-        if (error) throw error;
+        await ejecutar(consulta);
 
         if (borrarAnterior) await borrarArchivo(anterior);
 
@@ -192,8 +191,9 @@ async function borrarPersona(p) {
     );
     if (!ok) return;
 
-    const { error } = await db.from("personal").delete().eq("id", p.id);
-    if (error) {
+    try {
+        await ejecutar(db.from("personal").delete().eq("id", p.id));
+    } catch (error) {
         mensaje("No se pudo borrar: " + error.message, "error");
         return;
     }
@@ -279,8 +279,7 @@ $("form-asig").addEventListener("submit", async (e) => {
         const consulta = asigEditando
             ? db.from("personal_asignaciones").update(datos).eq("id", asigEditando.id)
             : db.from("personal_asignaciones").insert([datos]);
-        const { error } = await consulta;
-        if (error) throw error;
+        await ejecutar(consulta);
         mensaje(asigEditando ? "Asignación actualizada." : "Asignación agregada.");
         limpiarFormAsig();
         cargarAsignaciones();
@@ -321,8 +320,12 @@ function crearFilaAsig(a) {
     bBorrar.textContent = "Quitar";
     bBorrar.addEventListener("click", async () => {
         if (!confirm("¿Quitar esta asignación? La persona sigue en la lista de personas.")) return;
-        const { error } = await db.from("personal_asignaciones").delete().eq("id", a.id);
-        if (error) { mensaje("No se pudo quitar: " + error.message, "error"); return; }
+        try {
+            await ejecutar(db.from("personal_asignaciones").delete().eq("id", a.id));
+        } catch (error) {
+            mensaje("No se pudo quitar: " + error.message, "error");
+            return;
+        }
         if (asigEditando && asigEditando.id === a.id) limpiarFormAsig();
         mensaje("Asignación quitada.");
         cargarAsignaciones();

@@ -32,12 +32,12 @@ async function subirConMiniatura(archivo) {
     const mini = await reducirImagen(archivo, 400);
 
     let r = await db.storage.from(BUCKET).upload(rutaGrande, grande, { contentType: "image/jpeg" });
-    if (r.error) throw r.error;
+    if (r.error) throw new Error(textoError(r.error));
 
     r = await db.storage.from(BUCKET).upload(rutaMini, mini, { contentType: "image/jpeg" });
     if (r.error) {
         await db.storage.from(BUCKET).remove([rutaGrande]);   // no dejar archivos sueltos
-        throw r.error;
+        throw new Error(textoError(r.error));
     }
 
     return {
@@ -94,14 +94,18 @@ $("form-galeria").addEventListener("submit", async (e) => {
     /* Edición: solo título y categoría */
     if (fotoEditando) {
         boton.disabled = true;
-        const { error } = await db.from("galeria")
-            .update({ titulo: titulo || null, categoria })
-            .eq("id", fotoEditando.id);
-        boton.disabled = false;
-        if (error) {
+        try {
+            await ejecutar(
+                db.from("galeria")
+                    .update({ titulo: titulo || null, categoria })
+                    .eq("id", fotoEditando.id)
+            );
+        } catch (error) {
+            boton.disabled = false;
             mensaje("No se pudo guardar: " + error.message, "error");
             return;
         }
+        boton.disabled = false;
         mensaje("Foto actualizada.");
         limpiarFormGaleria();
         cargarGaleriaAdmin(1);
@@ -128,13 +132,12 @@ $("form-galeria").addEventListener("submit", async (e) => {
         let urls = null;
         try {
             urls = await subirConMiniatura(archivo);
-            const { error } = await db.from("galeria").insert([{
+            await ejecutar(db.from("galeria").insert([{
                 titulo: titulo || null,
                 categoria,
                 foto_url: urls.foto_url,
                 miniatura_url: urls.miniatura_url
-            }]);
-            if (error) throw error;
+            }]));
             subidas++;
         } catch (error) {
             console.error(error);
@@ -226,8 +229,9 @@ $("g-mas").addEventListener("click", () => cargarGaleriaAdmin(paginaGaleria + 1)
 async function borrarFoto(f) {
     if (!confirm("¿Borrar esta foto de la galería? Esta acción no se puede deshacer.")) return;
 
-    const { error } = await db.from("galeria").delete().eq("id", f.id);
-    if (error) {
+    try {
+        await ejecutar(db.from("galeria").delete().eq("id", f.id));
+    } catch (error) {
         mensaje("No se pudo borrar: " + error.message, "error");
         return;
     }
@@ -242,12 +246,23 @@ async function borrarFoto(f) {
 
 /* ---------- Espacio usado ---------- */
 
+async function bytesUsados() {
+    let total = 0;
+    let offset = 0;
+    while (true) {
+        const { data, error } = await db.storage.from(BUCKET).list("", { limit: 1000, offset });
+        if (error) throw error;
+        total += data.reduce((t, a) => t + ((a.metadata && a.metadata.size) || 0), 0);
+        if (data.length < 1000) break;
+        offset += 1000;
+    }
+    return total;
+}
+
 async function mostrarEspacio() {
     const el = $("g-espacio");
     try {
-        const { data, error } = await db.storage.from(BUCKET).list("", { limit: 1000 });
-        if (error) throw error;
-        const bytes = data.reduce((t, a) => t + ((a.metadata && a.metadata.size) || 0), 0);
+        const bytes = await bytesUsados();
         const mb = bytes / 1048576;
         const pct = Math.round(bytes / 1073741824 * 100);
         el.textContent = "Espacio usado en fotos: " + mb.toFixed(1) + " MB de los 1 024 MB gratuitos (" + pct + " %).";

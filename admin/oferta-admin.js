@@ -49,8 +49,7 @@ $("form-horario").addEventListener("submit", async (e) => {
         const consulta = horarioEditando
             ? db.from("horarios").update(datos).eq("id", horarioEditando.id)
             : db.from("horarios").insert([datos]);
-        const { error } = await consulta;
-        if (error) throw error;
+        await ejecutar(consulta);
         mensaje(horarioEditando ? "Horario actualizado." : "Horario agregado.");
         limpiarFormHorario();
         cargarHorarios();
@@ -90,8 +89,12 @@ function crearFilaHorario(h) {
     bBorrar.textContent = "Borrar";
     bBorrar.addEventListener("click", async () => {
         if (!confirm("¿Borrar \"" + h.nivel + "\" de la tabla de horarios?")) return;
-        const { error } = await db.from("horarios").delete().eq("id", h.id);
-        if (error) { mensaje("No se pudo borrar: " + error.message, "error"); return; }
+                try {
+            await ejecutar(db.from("horarios").delete().eq("id", h.id));
+        } catch (error) {
+            mensaje("No se pudo borrar: " + error.message, "error");
+            return;
+        }
         if (horarioEditando && horarioEditando.id === h.id) limpiarFormHorario();
         mensaje("Horario borrado.");
         cargarHorarios();
@@ -120,11 +123,10 @@ async function cargarHorarios() {
 
 /* ===== TEXTOS (nota de horarios y matrícula) ===== */
 async function guardarConfig(clave, valor) {
-    const { error } = await db.from("configuracion").upsert(
+    await ejecutar(db.from("configuracion").upsert(
         [{ clave, valor, updated_at: new Date().toISOString() }],
         { onConflict: "clave" }
-    );
-    if (error) throw error;
+    ));
 }
 
 async function cargarConfig() {
@@ -214,8 +216,7 @@ $("form-requisito").addEventListener("submit", async (e) => {
         const consulta = requisitoEditando
             ? db.from("requisitos_matricula").update(datos).eq("id", requisitoEditando.id)
             : db.from("requisitos_matricula").insert([datos]);
-        const { error } = await consulta;
-        if (error) throw error;
+        await ejecutar(consulta);
         mensaje(requisitoEditando ? "Requisitos actualizados." : "Requisitos agregados.");
         limpiarFormRequisito();
         cargarRequisitos();
@@ -254,8 +255,12 @@ function crearFilaRequisito(r) {
     bBorrar.textContent = "Borrar";
     bBorrar.addEventListener("click", async () => {
         if (!confirm("¿Borrar los requisitos de \"" + r.nivel + "\"?")) return;
-        const { error } = await db.from("requisitos_matricula").delete().eq("id", r.id);
-        if (error) { mensaje("No se pudo borrar: " + error.message, "error"); return; }
+        try {
+            await ejecutar(db.from("requisitos_matricula").delete().eq("id", r.id));
+        } catch (error) {
+            mensaje("No se pudo borrar: " + error.message, "error");
+            return;
+        }
         if (requisitoEditando && requisitoEditando.id === r.id) limpiarFormRequisito();
         mensaje("Requisitos borrados.");
         cargarRequisitos();

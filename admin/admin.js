@@ -1,5 +1,34 @@
 const BUCKET = "fotos";
 const $ = id => document.getElementById(id);
+// Convierte los errores técnicos de Supabase en un mensaje claro
+function textoError(error) {
+    const tecnico = (error && error.message) || "";
+
+    if (/jwt expired|invalid jwt/i.test(tecnico) || (error && error.status === 401)) {
+        return "Tu sesión venció. Cierra sesión y vuelve a entrar.";
+    }
+
+    const sinPermiso =
+        (error && (error.code === "42501" || error.status === 403 ||
+                error.statusCode === "403" || error.statusCode === 403)) ||
+        /row-level security|not authorized/i.test(tecnico);
+
+    return sinPermiso
+        ? "Tu usuario no tiene permiso para hacer este cambio."
+        : (tecnico || "error desconocido");
+}
+
+// Supabase no da error cuando una regla de seguridad impide editar o borrar:
+// simplemente no afecta ninguna fila. Este ayudante lo detecta.
+async function ejecutar(consulta) {
+    const { data, error } = await consulta.select();
+    if (error) throw new Error(textoError(error));
+    if (!data || data.length === 0) {
+        throw new Error("No se hizo el cambio: tu usuario no tiene permiso o el elemento ya no existe.");
+    }
+    return data;
+}
+
 let editando = null;   // noticia que se está editando (o null si es nueva)
 
 function mensaje(texto, tipo = "ok") {
@@ -38,7 +67,7 @@ async function subirFoto(archivo) {
     const blob = await reducirImagen(archivo);
     const ruta = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
     const { error } = await db.storage.from(BUCKET).upload(ruta, blob, { contentType: "image/jpeg" });
-    if (error) throw error;
+    if (error) throw new Error(textoError(error));
     return db.storage.from(BUCKET).getPublicUrl(ruta).data.publicUrl;
 }
 
@@ -160,8 +189,7 @@ $("form-noticia").addEventListener("submit", async (e) => {
         const consulta = editando
             ? db.from("noticias").update(datos).eq("id", editando.id)
             : db.from("noticias").insert([datos]);
-        const { error } = await consulta;
-        if (error) throw error;
+        await ejecutar(consulta);
 
         if (borrarAnterior) await borrarArchivo(fotoAnterior);
 
@@ -243,8 +271,9 @@ async function cargarLista() {
 async function borrar(n) {
     if (!confirm("¿Borrar la noticia \"" + (n.titulo || "sin título") + "\"? Esta acción no se puede deshacer.")) return;
 
-    const { error } = await db.from("noticias").delete().eq("id", n.id);
-    if (error) {
+    try {
+        await ejecutar(db.from("noticias").delete().eq("id", n.id));
+    } catch (error) {
         mensaje("No se pudo borrar: " + error.message, "error");
         return;
     }
