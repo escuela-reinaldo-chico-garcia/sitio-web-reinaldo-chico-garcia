@@ -114,45 +114,45 @@ create policy "Escritura admin requisitos" on public.requisitos_matricula
 insert into public.requisitos_matricula (nivel, requisitos, orden)
 select * from (values
 ('Inicial 1 (grupo de 3 años)', $$Certificado de matrícula del Ministerio de Educación.
-Copia de cédulas, en una sola hoja: del estudiante y de sus padres o representante.
-Ficha de anamnesis (solicitar a la docente): llenar la información solicitada.
+Copia de cédulas (en una sola hoja, del estudiante, de sus padres y/o representante).
+Ficha de Anamnesis (solicitar a la docente) llenar la información solicitada.
 Ficha de datos del estudiante: llenar la información solicitada.
-Carta compromiso de la escuela: llenar la información solicitada.
+Carta compromiso de la Escuela: llenar la información solicitada.
 Carta de autorización para uso y difusión de imagen: llenar la información solicitada.
 Planilla de luz.
 Set de fotos (consultar a la docente el día del asentamiento de matrícula).
-Adquirir la carpeta institucional (valor de $2,00).
+Adquirir la carpeta institucional y deben cancelar el valor de $2,00 de la carpeta.
 Certificado médico auditivo y visual.$$, 1),
 ('Inicial 2 (grupo de 4 años)', $$Certificado de matrícula del Ministerio de Educación (solo estudiantes nuevos).
-Copia de cédulas, en una sola hoja: del estudiante y de sus padres o representante (solo estudiantes nuevos).
-Ficha de anamnesis: llenar la información solicitada (solo estudiantes nuevos).
+Copia de cédulas (solo estudiantes nuevos, en una sola hoja, del estudiante, de sus padres y/o representante).
+Ficha de Anamnesis (solo para estudiantes nuevos) llenar la información solicitada. 
 Ficha de datos del estudiante: llenar la información solicitada.
-Carta compromiso de la escuela: llenar la información solicitada.
+Carta compromiso de la Escuela: llenar la información solicitada.
 Carta de autorización para uso y difusión de imagen: llenar la información solicitada.
 Planilla de luz (solo estudiantes nuevos).
 Certificado médico auditivo y visual.
 Set de fotos (consultar a la docente el día del asentamiento de matrícula).
-Adquirir la carpeta institucional ($2,00) y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 2),
+Adquirir la carpeta institucional y deben cancelar el valor de $2,00 y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 2),
 ('Preparatoria (1.er grado)', $$Certificado de matrícula del Ministerio de Educación (solo estudiantes nuevos).
-Copia de cédulas, en una sola hoja: del estudiante y de sus padres o representante (solo estudiantes nuevos).
-Ficha de anamnesis: llenar la información solicitada (solo estudiantes nuevos).
+Copia de cédulas (solo estudiantes nuevos, en una sola hoja, del estudiante, de sus padres y/o representante). 
+Ficha de Anamnesis (solo para los estuiantes nuevos), llenar la información solicitada.
 Ficha de datos del estudiante: llenar la información solicitada.
-Carta compromiso de la escuela: llenar la información solicitada.
+Carta compromiso de la Escuela: llenar la información solicitada.
 Carta de autorización para uso y difusión de imagen: llenar la información solicitada.
 Planilla de luz (solo estudiantes nuevos).
 Certificado médico auditivo y visual (solo estudiantes nuevos).
 Set de fotos (consultar a la docente el día del asentamiento de matrícula).
-Adquirir la carpeta institucional, cancelar $2,00 y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 3),
-('2.º a 10.º grado de Básica', $$Ficha de datos del estudiante, con la foto actualizada: llenar la información solicitada.
-Carta compromiso de la escuela: llenar la información solicitada.
-Carta de autorización para uso y difusión de imagen: llenar la información solicitada.
-Autorización y carnet emplasticado para la salida de los estudiantes que se retiran solos.
-Una foto tamaño carnet actualizada.
+Adquirir la carpeta institucional y debe cancelar el valor $2,00 y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 3),
+('2.º a 10.º grado de Básica', $$Ficha de datos del estudiante, con la foto actualizada y llenar la información solicitada.
+Carta compromiso de la escuela y llenar la información solicitada.
+Carta de autorización para uso y difusión de imagen y llenar la información solicitada.
+Autorización y carnet emplasticado para la debida salida de los estudiantes. (Que se retiran solos).
+Una foto tamaño carnet ACTUALIZADA.
 Planilla de luz (solo estudiantes nuevos).
-Copia de cédulas, en una sola hoja: del estudiante y de sus padres o representante (solo estudiantes nuevos).
-Certificado médico auditivo y visual (solo estudiantes nuevos o quienes no lo hayan presentado el año anterior).
+Copia de cédulas (solo estudiantes nuevos, en una sola hoja, del estudiante, de sus padres y/o representante).
+Certificado médico auditivo y visual (solo estudiantes nuevos o quienes no hayan presentado el año anterior).
 Certificado de matrícula automática de traslado (solo estudiantes nuevos).
-Adquirir la carpeta institucional, cancelar $2,00 y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 4)
+Adquirir la carpeta institucional y debe cancelar el valor de $2,00, y traer el desglose de documentos de la institución anterior (estudiantes nuevos).$$, 4)
 ) as v(nivel, requisitos, orden)
 where not exists (select 1 from public.requisitos_matricula);
 
@@ -290,3 +290,62 @@ where p.nombre = 'Mgs. Magaly Gutama'
     select 1 from public.personal_asignaciones a
     where a.persona_id = p.id and a.grupo = 'autoridades'
   );
+
+  -- 9. ADMINISTRADORES: solo ellos pueden escribir
+create table if not exists public.administradores (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  correo text,
+  created_at timestamptz default now()
+);
+
+-- Sin políticas: nadie puede leerla ni escribirla desde la API
+alter table public.administradores enable row level security;
+
+create or replace function public.es_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (select 1 from public.administradores where user_id = auth.uid());
+$$;
+
+revoke all on function public.es_admin() from public;
+grant execute on function public.es_admin() to authenticated;
+
+-- Reglas de escritura: solo administradores
+drop policy if exists "Escritura admin" on public.noticias;
+create policy "Escritura admin" on public.noticias
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin horarios" on public.horarios;
+create policy "Escritura admin horarios" on public.horarios
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin configuracion" on public.configuracion;
+create policy "Escritura admin configuracion" on public.configuracion
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin requisitos" on public.requisitos_matricula;
+create policy "Escritura admin requisitos" on public.requisitos_matricula
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin galeria" on public.galeria;
+create policy "Escritura admin galeria" on public.galeria
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin personal" on public.personal;
+create policy "Escritura admin personal" on public.personal
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+drop policy if exists "Escritura admin asignaciones" on public.personal_asignaciones;
+create policy "Escritura admin asignaciones" on public.personal_asignaciones
+  for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+-- Fotos: solo administradores pueden subir, cambiar o borrar
+drop policy if exists "Gestion fotos admin" on storage.objects;
+create policy "Gestion fotos admin" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'fotos' and public.es_admin())
+  with check (bucket_id = 'fotos' and public.es_admin());
