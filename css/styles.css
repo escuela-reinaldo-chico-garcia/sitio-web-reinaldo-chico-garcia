@@ -77,6 +77,10 @@ header .topbar {
     color: var(--color-text-light);
 }
 
+.topbar-info {
+    flex-wrap: wrap;
+}
+
 /* navbar  */
 
 .navbar-brand-group {
@@ -1801,6 +1805,22 @@ main .hero .container {
 }
 
 @media (max-width: 575.98px) {
+    header .topbar {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+
+    header .topbar .container-fluid {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 12px;
+    }
+
+    .topbar-sep,
+    .topbar-info-mail {
+        display: none !important;
+    }
+    
     .navbar-brand-text .text-title {
         white-space: normal;
         font-size: 13px;
