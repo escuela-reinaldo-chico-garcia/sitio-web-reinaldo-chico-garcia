@@ -1658,6 +1658,68 @@ main .hero .container {
 
 /* RESPONSIVE  */
 
+@media (max-width: 1399.98px) {
+    .navbar .container-fluid > .navbar-collapse {
+        padding-left: 1rem !important;
+        padding-right: 0 !important;
+    }
+
+    .navbar-logo-img {
+        height: 75px;
+    }
+
+    .navbar-nav {
+        gap: 2px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+
+    .text-title {
+        font-size: 15px;
+    }
+
+    .text-slogan {
+        font-size: 11px;
+    }
+
+    .info {
+        margin: 20px;
+    }
+
+    .sidebar a {
+        width: 220px;
+    }
+
+    .information {
+        margin-left: 15px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .quick-access-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .information-cards-short {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .information-card-short:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .staff-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 @media (max-width: 991.98px) {
     :root {
         --header-offset: 205px;
