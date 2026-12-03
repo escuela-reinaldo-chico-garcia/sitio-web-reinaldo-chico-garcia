@@ -160,12 +160,23 @@ header .topbar {
 main .hero {
     position: relative;
     overflow: hidden;
-    min-height: 380px;
+    min-height: 420px;
     display: flex;
     align-items: center;
     margin: 0;
     color: var(--color-text-light);
     background-color: var(--color-primary);
+}
+
+main .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: 
+        linear-gradient(90deg, rgba(32, 50, 124, 0.85) 0%, rgba(32, 50, 124, 0.5) 30%, rgba(32, 50, 124, 0) 60%),
+        linear-gradient(0deg, rgba(32, 50, 124, 0.6) 0%, rgba(32, 50, 124, 0) 50%);
 }
 
 .hero-img {
@@ -174,12 +185,25 @@ main .hero {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 35%;
+}
+
+.hero-carousel,
+.hero-carousel .carousel-inner,
+.hero-carousel .carousel-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-carousel .carousel-item {
+    position: relative;
 }
 
 main .hero .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .hero-content {
@@ -695,51 +719,9 @@ main .hero .container {
     text-align: justify;
 }
 
-.information-card-main .information-card-main-images-school {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 2rem;
-
-}
-
-.information-card-main-images-school img,
-.information-card-main-item img {
-    width: 350px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    
-}
-
-.information-card-main .information-card-main-item {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    margin-bottom: 1rem;
-
-}
-
-.information-card-main-item img {
-    width: 350px;
-    height: auto;
-    object-fit: contain;
-    
-}
-
-.information-card-main-item-img {
-    display: block;
-    width: 430px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto 1rem;
-}
-
 .information-cards-short {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
 }
 
@@ -769,6 +751,123 @@ main .hero .container {
 
 .information-card-short-elements span{ 
     color: var(--color-text-secondary);
+}
+
+.information-cards-main #historia:hover {
+    transform: none;
+    box-shadow: var(--shadow-default);
+}
+
+.information-card-short audio {
+    width: 100%;
+    min-width: 0;
+}
+
+.information-card-short .information-card-title {
+    gap: 0.75rem;
+}
+
+.information-card-short .information-card-title i {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.information-card-short .information-card-title h2 {
+    font-size: clamp(1.7rem, 1.7vw, 1.4rem);
+    min-width: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.history-symbols {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1rem 0 2rem;
+}
+
+.history-symbols img {
+    height: 200px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.history-timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    position: relative;
+}
+
+.history-step::before {
+    content: "";
+    position: absolute;
+    left: 40px;
+    top: 2.2rem;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-secondary);
+}
+
+.history-step:last-child::before {
+    display: none;
+}
+
+.history-year {
+    align-self: start;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-text-light);
+    background: var(--color-accent);
+    border-radius: 20px;
+    padding: 4px 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.history-body h3 {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+#historia .history-body p {
+    color: var(--color-text-secondary);
+    text-align: justify;
+    margin-bottom: 0.75rem;
+    hyphens: auto;
+}
+
+.history-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.history-photos img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: var(--shadow-default);
+}
+
+.history-photos img:not(:only-child) {
+    width: calc(50% - 0.375rem);
 }
 
 /* ------------- PÁGINA AUTORIDADES Y DOCENTES ------------- */
@@ -1641,42 +1740,12 @@ main .hero .container {
 
     .information {
         width: 100%;
-    }
-
-    .information-card-main .information-card-main-images-school {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    .information-card-main-images-school img {
-        width: 280px;
-        max-width: 100%;
-        height: auto;
-        margin: 10px;
-        display: block;
-    }
-
-    .information-card-main .information-card-main-item {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        align-items: center;
-
-    }
-
-    .information-card-main-item img {
-        width: 100%;
-        max-width: 350px;
-        height: auto;
-        object-fit: contain;
-    
+        min-width: 0;
+        margin-left: 0;
     }
 
     .information-cards-short {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* Página autoridades y docentes  */
@@ -1758,6 +1827,51 @@ main .hero .container {
 
     .hero-img {
         object-position: 70% center;
+    }
+
+    /* quienes somos */
+
+    .info {
+        margin: 10px 0;
+    }
+
+    .info .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .information {
+        margin-left: 0;
+    }
+
+    .information-cards {
+        padding: 0;
+    }
+
+    .information-card-main .information-card-main {
+        padding: 1rem;
+    }
+
+    .history-symbols {
+        gap: 1rem;
+        margin: 0.5rem 0 1.5rem;
+    }
+
+    .history-symbols img {
+        height: 110px;
+    }
+
+    .history-step {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .history-step::before {
+        display: none;
+    }
+
+    .history-year {
+        justify-self: start;
     }
 
     /* Página autoridades y docentes */

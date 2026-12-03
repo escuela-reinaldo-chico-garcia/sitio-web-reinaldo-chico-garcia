@@ -88,11 +88,23 @@
     
     <main>
         <section class="hero">
-            <img src="assets/images/fachada.jpg" alt="Imagen de la escuela" class="hero-img" fetchpriority="high">
+            <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000" aria-label="Fotos de la escuela">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="assets/images/escuela-portada.JPG" alt="Fachada de la Escuela de Educación Básica Reinaldo Chico García" class="hero-img" style="object-position: center 35%;" fetchpriority="high">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/escuela-aulas.JPG" alt="Aulas de la escuela de Educación Básica Reinaldo Chico García" class="hero-img" style="object-position: center 65%;" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/escuela-aulas-patio.JPG" alt="Patio y aulas de la escuela de Educación Básica Reinaldo Chico García" class="hero-img" style="object-position: center 60%;" loading="lazy">
+                    </div>
+                </div>
+            </div>
             <div class="container">
                 <div class="hero-content">
                     <h1>¡Bienvenidos a nuestra institución!</h1>
-                    <p>Formando con valores, construyendo juntos un mejor futuro.</p>
+                    <p>¡Por un desarrollo integral con identidad y valores!</p>
                     <a href="quienes-somos.html" class="btn-conocenos">
                         Conócenos 
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
