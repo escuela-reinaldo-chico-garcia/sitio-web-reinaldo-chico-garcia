@@ -637,6 +637,10 @@ main .hero .container {
 .sidebar ul {
     list-style: none;
     padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
 
 .sidebar a {
@@ -660,15 +664,6 @@ main .hero .container {
 
 .sidebar a i {
     font-size: 20px;
-}
-
-.sidebar ul{
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
 }
 
 /* información */
